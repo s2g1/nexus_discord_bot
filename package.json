@@ -1,0 +1,26 @@
+{
+  "name": "nexus_discord_bot",
+  "version": "1.0.0",
+  "description": "A premium Discord bot focused on providing deep, true two-way integrations with productivity tools like Jira, Trello, and Asana, turning Discord into a seamless work hub.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/s2g1/nexus_discord_bot.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/s2g1/nexus_discord_bot/issues"
+  },
+  "homepage": "https://github.com/s2g1/nexus_discord_bot#readme",
+  "dependencies": {
+    "discord.js": "^14.28.1",
+    "dotenv": "^18.0.10",
+    "mongoose": "^9.13.6"
+  }
+}
