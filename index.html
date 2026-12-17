@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus — Stop Context Switching. Manage Jira Inside Discord.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#5865F2',
+            brandDark: '#4752C4',
+            jira: '#0052CC',
+            darkBg: '#0f172a',
+            darkCard: '#1e293b'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-brand selection:text-white">
+
+  <!-- Navigation -->
+  <nav class="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
+    <div class="flex items-center space-x-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand to-jira flex items-center justify-center font-black text-xl text-white shadow-lg shadow-brand/20">
+        N
+      </div>
+      <span class="text-xl font-bold tracking-tight text-white">Nexus</span>
+    </div>
+    <a href="#signup" class="text-sm font-semibold text-slate-300 hover:text-white px-4 py-2 rounded-lg bg-slate-900 border border-slate-800 hover:border-slate-700 transition">
+      Request Beta Access
+    </a>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="max-w-5xl mx-auto px-6 pt-16 pb-20 text-center">
+    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand/10 border border-brand/30 text-brand text-xs font-semibold mb-6">
+      <span class="flex h-2 w-2 rounded-full bg-brand animate-pulse"></span>
+      Phase 1 Beta Registration Now Open
+    </div>
+    <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
+      Stop Context Switching.<br>
+      <span class="bg-gradient-to-r from-brand via-indigo-400 to-sky-400 bg-clip-text text-transparent">
+        Manage Your Projects from Within Discord.
+      </span>
+    </h1>
+    <p class="mt-6 text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
+      Nexus brings true two-way synchronization between Discord and Jira. Turn messages into issues, collaborate in dedicated threads, and sync comments automatically.
+    </p>
+
+    <!-- Waitlist Form -->
+    <div id="signup" class="mt-10 max-w-md mx-auto">
+      <form id="waitlist-form" onsubmit="handleSignup(event)" class="flex flex-col sm:flex-row gap-3">
+        <input 
+          type="email" 
+          id="email-input" 
+          required 
+          placeholder="Enter your work email..." 
+          class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand text-sm"
+        />
+        <button 
+          type="submit" 
+          class="px-6 py-3 rounded-xl bg-brand hover:bg-brandDark text-white font-medium text-sm transition shadow-lg shadow-brand/25 flex-shrink-0">
+          Get Early Access
+        </button>
+      </form>
+      <p id="form-feedback" class="text-xs text-slate-500 mt-3">Join 100+ agile teams on the priority waitlist. No spam ever.</p>
+    </div>
+  </section>
+
+  <!-- Feature Grid -->
+  <section class="max-w-6xl mx-auto px-6 py-12 border-t border-slate-800">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800">
+        <div class="w-10 h-10 rounded-lg bg-brand/10 text-brand flex items-center justify-center font-bold mb-4">1</div>
+        <h3 class="text-lg font-bold text-white mb-2">Turn Any Message into a Ticket</h3>
+        <p class="text-sm text-slate-400">Right-click or run <code class="text-brand">/create-ticket</code> to convert Discord chatter into tracked Jira issues without leaving the chat.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800">
+        <div class="w-10 h-10 rounded-lg bg-brand/10 text-brand flex items-center justify-center font-bold mb-4">2</div>
+        <h3 class="text-lg font-bold text-white mb-2">Automatic Thread Sync</h3>
+        <p class="text-sm text-slate-400">Every ticket spawns its own Discord thread. Conversations in Discord become comments in Jira, and vice-versa.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800">
+        <div class="w-10 h-10 rounded-lg bg-brand/10 text-brand flex items-center justify-center font-bold mb-4">3</div>
+        <h3 class="text-lg font-bold text-white mb-2">Emoji Reactions as Actions</h3>
+        <p class="text-sm text-slate-400">Approve, close, or reassign tickets instantly using emoji reactions directly within Discord.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-slate-800 py-10 text-center text-xs text-slate-500">
+    <p>© 2027 Nexus Bot. Built for high-velocity software teams.</p>
+  </footer>
+
+  <script>
+    function handleSignup(event) {
+      event.preventDefault();
+      const email = document.getElementById('email-input').value;
+      const feedback = document.getElementById('form-feedback');
+      if (email) {
+        feedback.innerHTML = '<span class="text-emerald-400 font-semibold">✓ You\'re on the list! We\'ll reach out with your beta invite soon.</span>';
+        document.getElementById('email-input').value = '';
+      }
+    }
+  </script>
+</body>
+</html>

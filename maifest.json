@@ -1,0 +1,13 @@
+{
+  "project": "Nexus Bot",
+  "version": "0.1.0",
+  "release_tag": "v0.1.0-baseline",
+  "phase": "Phase 1: Pre-Launch & Market Validation",
+  "configuration_items": [
+    "README.md",
+    ".gitignore",
+    "manifest.json",
+    "index.html",
+    "docs/roadmap.md"
+  ]
+}
